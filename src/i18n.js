@@ -1,0 +1,66 @@
+const messages = {
+  en: {
+    tagline: 'Shows when to swap which filament.',
+    reading: 'Reading file...',
+    drop: 'Drop your sliced file here',
+    pick: 'or click to choose a file · .gcode.3mf or .gcode',
+    exportHint: 'In Bambu Studio: arrow next to "Print plate" → <b>Export plate sliced file</b>.',
+    swaps: (n) => `${n} ${n === 1 ? 'swap' : 'swaps'}`,
+    done: (n) => `${n} done`,
+    print: 'Print',
+    newFile: 'New file',
+    plate: 'Plate',
+    loadFirst: 'Load at start',
+    slot: 'Slot',
+    layer: 'Layer',
+    noSwaps: 'No filament swaps on this plate.',
+    filaments: 'Filaments in this print',
+    tip: 'Tip: click a swap to tick it off. Drop a new file anywhere in the window.',
+    release: 'Release to read the file',
+    errors: {
+      UNSUPPORTED_FILE: 'Please drop a .gcode.3mf or .gcode file.',
+      NOT_A_ZIP: 'This is not a valid 3MF file.',
+      NO_GCODE: 'No G-code found. Use "Export plate sliced file" in Bambu Studio.',
+      UNSUPPORTED_COMPRESSION: 'This file uses an unsupported compression method.',
+    },
+    colours: {
+      black: 'Black', white: 'White', grey: 'Grey', red: 'Red', pink: 'Pink', orange: 'Orange',
+      yellow: 'Yellow', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple', brown: 'Brown',
+      beige: 'Beige', silver: 'Silver', gold: 'Gold',
+    },
+  },
+  de: {
+    tagline: 'Zeigt, wann du welches Filament wechseln musst.',
+    reading: 'Lese Datei...',
+    drop: 'Geslicete Datei droppen',
+    pick: 'oder klicken zum Auswählen · .gcode.3mf oder .gcode',
+    exportHint: 'In Bambu Studio: Pfeil neben "Druckplatte drucken" → <b>"Exportieren der Datei einer gesliceten Druckplatte"</b>.',
+    swaps: (n) => `${n} Wechsel`,
+    done: (n) => `${n} erledigt`,
+    print: 'Drucken',
+    newFile: 'Neue Datei',
+    plate: 'Platte',
+    loadFirst: 'Zum Start einlegen',
+    slot: 'Slot',
+    layer: 'Schicht',
+    noSwaps: 'Keine Filamentwechsel auf dieser Platte.',
+    filaments: 'Filamente in diesem Druck',
+    tip: 'Tipp: Auf einen Wechsel klicken, um ihn abzuhaken. Neue Datei einfach ins Fenster ziehen.',
+    release: 'Loslassen zum Einlesen',
+    errors: {
+      UNSUPPORTED_FILE: 'Bitte eine .gcode.3mf oder .gcode Datei ablegen.',
+      NOT_A_ZIP: 'Das ist keine gültige 3MF-Datei.',
+      NO_GCODE: 'Kein G-Code gefunden. In Bambu Studio „Geslicete Druckplatte exportieren“ verwenden.',
+      UNSUPPORTED_COMPRESSION: 'Diese Datei nutzt eine nicht unterstützte Komprimierung.',
+    },
+    colours: {
+      black: 'Schwarz', white: 'Weiß', grey: 'Grau', red: 'Rot', pink: 'Pink', orange: 'Orange',
+      yellow: 'Gelb', green: 'Grün', teal: 'Türkis', blue: 'Blau', purple: 'Lila', brown: 'Braun',
+      beige: 'Beige', silver: 'Silber', gold: 'Gold',
+    },
+  },
+}
+
+const preferred = navigator.languages?.length ? navigator.languages : [navigator.language || 'en']
+export const locale = preferred.some((l) => l?.toLowerCase().startsWith('de')) ? 'de' : 'en'
+export const t = messages[locale]

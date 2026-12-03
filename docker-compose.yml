@@ -1,0 +1,8 @@
+services:
+  no-ams-swaplist:
+    build: .
+    image: no-ams-swaplist:latest
+    container_name: no-ams-swaplist
+    ports:
+      - "${PORT:-7927}:80"
+    restart: unless-stopped
